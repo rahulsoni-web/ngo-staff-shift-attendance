@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="720" viewBox="0 0 1120 720" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="108%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1120" height="720" fill="#f8fafc"/>
+
+  <!-- Title -->
+  <text x="560" y="42" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">
+    NGO Staff Shift &amp; Attendance — Relational ER Diagram (SQLite / Prisma)
+  </text>
+  <text x="560" y="66" text-anchor="middle" font-size="13" fill="#475569">
+    3NF Schema: User (1) ──&lt; Shift (0..N) &gt;── (1) Drive   |   Shift (1) ──── (0..1) Attendance
+  </text>
+
+  <!-- Relationship Lines -->
+  <!-- User (right side x=330, y=210) -> Shift (left side x=420, y=210) -->
+  <line x1="330" y1="215" x2="420" y2="215" stroke="#2563eb" stroke-width="2.5"/>
+  <!-- 1 side marker near User -->
+  <line x1="342" y1="205" x2="342" y2="225" stroke="#2563eb" stroke-width="2.5"/>
+  <!-- Many (crow's foot) side marker near Shift -->
+  <line x1="405" y1="215" x2="420" y2="205" stroke="#2563eb" stroke-width="2.5"/>
+  <line x1="405" y1="215" x2="420" y2="225" stroke="#2563eb" stroke-width="2.5"/>
+  <circle cx="399" cy="215" r="4" fill="#f8fafc" stroke="#2563eb" stroke-width="2"/>
+  <text x="375" y="198" text-anchor="middle" font-size="11" font-weight="600" fill="#1e40af">1 : N</text>
+
+  <!-- Drive (left side x=790, y=215) -> Shift (right side x=700, y=215) -->
+  <line x1="700" y1="215" x2="790" y2="215" stroke="#059669" stroke-width="2.5"/>
+  <!-- 1 side marker near Drive -->
+  <line x1="778" y1="205" x2="778" y2="225" stroke="#059669" stroke-width="2.5"/>
+  <!-- Many (crow's foot) side marker near Shift -->
+  <line x1="715" y1="215" x2="700" y2="205" stroke="#059669" stroke-width="2.5"/>
+  <line x1="715" y1="215" x2="700" y2="225" stroke="#059669" stroke-width="2.5"/>
+  <circle cx="721" cy="215" r="4" fill="#f8fafc" stroke="#059669" stroke-width="2"/>
+  <text x="745" y="198" text-anchor="middle" font-size="11" font-weight="600" fill="#065f46">1 : N</text>
+
+  <!-- Shift (bottom x=560, y=380) -> Attendance (top x=560, y=440) -->
+  <line x1="560" y1="380" x2="560" y2="440" stroke="#7c3aed" stroke-width="2.5"/>
+  <!-- 1 side marker near Shift -->
+  <line x1="550" y1="392" x2="570" y2="392" stroke="#7c3aed" stroke-width="2.5"/>
+  <!-- 0..1 marker near Attendance -->
+  <line x1="550" y1="428" x2="570" y2="428" stroke="#7c3aed" stroke-width="2.5"/>
+  <circle cx="560" cy="416" r="4.5" fill="#f8fafc" stroke="#7c3aed" stroke-width="2"/>
+  <text x="592" y="414" font-size="11" font-weight="600" fill="#5b21b6">1 : 0..1</text>
+
+  <!-- TABLE 1: User -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="100" width="290" height="312" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <path d="M40 108 a8 8 0 0 1 8 -8 h274 a8 8 0 0 1 8 8 v32 h-290 z" fill="#1e3a8a"/>
+    <text x="185" y="126" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">User (Staff &amp; Admins)</text>
+    <g font-size="12.5" fill="#1e293b">
+      <text x="55" y="164"><tspan font-weight="700" fill="#b45309">PK</tspan>  id : Int</text>
+      <text x="55" y="188">     name : String</text>
+      <text x="55" y="212"><tspan font-weight="700" fill="#0369a1">UK</tspan>  email : String</text>
+      <text x="55" y="236">     passwordHash : String</text>
+      <text x="55" y="260">     role : String (ADMIN|COORD|STAFF)</text>
+      <text x="55" y="284">     phone : String?</text>
+      <text x="55" y="308">     designation : String</text>
+      <text x="55" y="332">     dailyRegularMinutes : Int (480)</text>
+      <text x="55" y="356">     isActive : Boolean</text>
+      <text x="55" y="380">     createdAt / updatedAt : DateTime</text>
+    </g>
+  </g>
+
+  <!-- TABLE 2: Shift -->
+  <g filter="url(#shadow)">
+    <rect x="420" y="100" width="280" height="280" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <path d="M420 108 a8 8 0 0 1 8 -8 h264 a8 8 0 0 1 8 8 v32 h-280 z" fill="#0f766e"/>
+    <text x="560" y="126" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Shift (Planned Schedule)</text>
+    <g font-size="12.5" fill="#1e293b">
+      <text x="435" y="164"><tspan font-weight="700" fill="#b45309">PK</tspan>  id : Int</text>
+      <text x="435" y="188"><tspan font-weight="700" fill="#2563eb">FK</tspan>  userId : Int → User.id</text>
+      <text x="435" y="212"><tspan font-weight="700" fill="#059669">FK</tspan>  driveId : Int → Drive.id</text>
+      <text x="435" y="236">     title : String</text>
+      <text x="435" y="260">     startTime : DateTime</text>
+      <text x="435" y="284">     endTime : DateTime</text>
+      <text x="435" y="308">     status : String (SCHEDULED|...)</text>
+      <text x="435" y="332">     notes : String?</text>
+      <text x="435" y="356">     createdAt / updatedAt : DateTime</text>
+    </g>
+  </g>
+
+  <!-- TABLE 3: Drive -->
+  <g filter="url(#shadow)">
+    <rect x="790" y="100" width="290" height="288" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <path d="M790 108 a8 8 0 0 1 8 -8 h274 a8 8 0 0 1 8 8 v32 h-290 z" fill="#065f46"/>
+    <text x="935" y="126" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Drive (Education Drives)</text>
+    <g font-size="12.5" fill="#1e293b">
+      <text x="805" y="164"><tspan font-weight="700" fill="#b45309">PK</tspan>  id : Int</text>
+      <text x="805" y="188">     title : String</text>
+      <text x="805" y="212"><tspan font-weight="700" fill="#0369a1">UK</tspan>  slug : String (SEO URL)</text>
+      <text x="805" y="236">     location : String</text>
+      <text x="805" y="260">     district : String</text>
+      <text x="805" y="284">     description : String</text>
+      <text x="805" y="308">     startDate : DateTime</text>
+      <text x="805" y="332">     endDate : DateTime?</text>
+      <text x="805" y="356">     isPublic : Boolean (SSR)</text>
+      <text x="805" y="378">     createdAt / updatedAt : DateTime</text>
+    </g>
+  </g>
+
+  <!-- TABLE 4: Attendance -->
+  <g filter="url(#shadow)">
+    <rect x="405" y="440" width="310" height="248" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <path d="M405 448 a8 8 0 0 1 8 -8 h294 a8 8 0 0 1 8 8 v32 h-310 z" fill="#5b21b6"/>
+    <text x="560" y="466" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Attendance (Logs &amp; Overtime)</text>
+    <g font-size="12.5" fill="#1e293b">
+      <text x="420" y="504"><tspan font-weight="700" fill="#b45309">PK</tspan>  id : Int</text>
+      <text x="420" y="528"><tspan font-weight="700" fill="#7c3aed">FK/UK</tspan> shiftId : Int → Shift.id</text>
+      <text x="420" y="552">     clockIn : DateTime?</text>
+      <text x="420" y="576">     clockOut : DateTime?</text>
+      <text x="420" y="600">     status : String (PRESENT|LATE|ABSENT)</text>
+      <text x="420" y="624">     workedMinutes : Int</text>
+      <text x="420" y="648">     overtimeMinutes : Int</text>
+      <text x="420" y="672">     notes / createdAt / updatedAt</text>
+    </g>
+  </g>
+
+  <!-- Legend -->
+  <rect x="40" y="460" width="290" height="140" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="55" y="486" font-size="13" font-weight="700" fill="#0f172a">Legend &amp; Key Rules</text>
+  <text x="55" y="510" font-size="12" fill="#334155"><tspan font-weight="700" fill="#b45309">PK</tspan> = Primary Key (Auto-increment Int)</text>
+  <text x="55" y="532" font-size="12" fill="#334155"><tspan font-weight="700" fill="#2563eb">FK</tspan> = Foreign Key (Cascade on delete)</text>
+  <text x="55" y="554" font-size="12" fill="#334155"><tspan font-weight="700" fill="#0369a1">UK</tspan> = Unique Constraint</text>
+  <text x="55" y="578" font-size="12" fill="#334155">Index on Shift(userId, startTime, endTime)</text>
+</svg>

@@ -1,0 +1,79 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+/// NGO staff members, coordinators, and admins.
+model User {
+  id                  Int      @id @default(autoincrement())
+  name                String
+  email               String   @unique
+  passwordHash        String
+  role                String   @default("STAFF") // ADMIN | COORDINATOR | STAFF
+  phone               String?
+  designation         String   @default("Field Educator")
+  dailyRegularMinutes Int      @default(480) // 8 hours/day threshold before overtime
+  isActive            Boolean  @default(true)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  shifts Shift[]
+}
+
+/// Rural education drives or learning centers where shifts are scheduled.
+model Drive {
+  id          Int       @id @default(autoincrement())
+  title       String
+  slug        String    @unique
+  location    String
+  district    String
+  description String
+  startDate   DateTime
+  endDate     DateTime?
+  isPublic    Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  shifts Shift[]
+}
+
+/// Planned staff shift assigned to a user at a specific education drive.
+model Shift {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  driveId   Int
+  title     String
+  startTime DateTime
+  endTime   DateTime
+  status    String   @default("SCHEDULED") // SCHEDULED | COMPLETED | CANCELLED
+  notes     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  drive      Drive       @relation(fields: [driveId], references: [id], onDelete: Cascade)
+  attendance Attendance?
+
+  @@index([userId, startTime, endTime])
+  @@index([driveId, startTime])
+}
+
+/// Actual attendance record linked 1-to-1 with a scheduled shift.
+model Attendance {
+  id              Int       @id @default(autoincrement())
+  shiftId         Int       @unique
+  clockIn         DateTime?
+  clockOut        DateTime?
+  status          String    @default("PRESENT") // PRESENT | LATE | PARTIAL | ABSENT
+  workedMinutes   Int       @default(0)
+  overtimeMinutes Int       @default(0)
+  notes           String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  shift Shift @relation(fields: [shiftId], references: [id], onDelete: Cascade)
+}

@@ -1,0 +1,35 @@
+{
+  "name": "ngo-staff-shift-attendance",
+  "version": "1.0.0",
+  "description": "Staff Shift & Attendance Backend for a Non-Profit running rural education drives",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:studio": "prisma studio",
+    "test": "node --test tests/**/*.test.js"
+  },
+  "keywords": [
+    "ngo",
+    "shifts",
+    "attendance",
+    "overtime",
+    "express",
+    "prisma",
+    "sqlite",
+    "ejs"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "@prisma/client": "^6.19.3",
+    "dotenv": "^16.4.7",
+    "ejs": "^6.0.1",
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "prisma": "^6.19.3"
+  }
+}
