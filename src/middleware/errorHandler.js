@@ -6,6 +6,10 @@ function errorHandler(err, req, res, next) {
     return next(err);
   }
 
+  if (err instanceof SyntaxError && err.status === 400 && 'body' in err) {
+    return res.status(400).json({ error: 'Invalid JSON payload' });
+  }
+
   if (err instanceof AppError) {
     const payload = { error: err.message };
     if (err.details) payload.details = err.details;
