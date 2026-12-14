@@ -1,0 +1,55 @@
+<%- include('../partials/head') %>
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="/drives">Education drives</a>
+  <span aria-hidden="true">/</span>
+  <span aria-current="page"><%= drive.title %></span>
+</nav>
+
+<section class="hero drive-hero">
+  <p class="eyebrow"><%= drive.district %></p>
+  <h1><%= drive.title %></h1>
+  <p><%= drive.description %></p>
+  <div class="drive-facts">
+    <span><strong>Location</strong><%= drive.location %>, <%= drive.district %></span>
+    <span>
+      <strong>Dates</strong>
+      <time datetime="<%= drive.startDate.toISOString() %>"><%= drive.startDate.toLocaleDateString() %></time>
+      <% if (drive.endDate) { %>
+        – <time datetime="<%= drive.endDate.toISOString() %>"><%= drive.endDate.toLocaleDateString() %></time>
+      <% } %>
+    </span>
+  </div>
+</section>
+
+<section class="schedule-section" aria-labelledby="schedule-heading">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Plan your visit</p>
+      <h2 id="schedule-heading">Scheduled activities</h2>
+    </div>
+    <a class="back-link" href="/drives">All drives</a>
+  </div>
+  <% if (drive.shifts.length) { %>
+    <ol class="schedule-list">
+      <% drive.shifts.forEach((shift) => { %>
+        <li class="schedule-item">
+          <time class="schedule-time" datetime="<%= shift.startTime.toISOString() %>">
+            <span><%= shift.startTime.toLocaleDateString() %></span>
+            <strong><%= shift.startTime.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) %></strong>
+            <span>to <%= shift.endTime.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) %></span>
+          </time>
+          <div class="schedule-details">
+            <h3><%= shift.title %></h3>
+            <p><%= drive.location %>, <%= drive.district %></p>
+          </div>
+        </li>
+      <% }); %>
+    </ol>
+  <% } else { %>
+    <div class="empty-state">
+      <h3>No activities scheduled yet</h3>
+      <p>Please check back later for updates to this drive’s schedule.</p>
+    </div>
+  <% } %>
+</section>
+<%- include('../partials/foot') %>

@@ -1,0 +1,53 @@
+<%- include('../partials/head') %>
+<section class="hero">
+  <p class="eyebrow">Community learning</p>
+  <h1>Find an education drive</h1>
+  <p>Explore our public learning centers and rural education programs.</p>
+</section>
+
+<form class="filter-form" action="/drives" method="get" role="search">
+  <label>
+    <span>Search drives</span>
+    <input type="search" name="q" value="<%= search %>" placeholder="Title, location, or district">
+  </label>
+  <label>
+    <span>District</span>
+    <input type="text" name="district" value="<%= district %>" placeholder="Enter a district">
+  </label>
+  <button type="submit">Search</button>
+  <% if (search || district) { %>
+    <a class="clear-link" href="/drives">Clear filters</a>
+  <% } %>
+</form>
+
+<section aria-labelledby="drives-heading">
+  <div class="section-heading">
+    <h2 id="drives-heading">Public drives</h2>
+    <span class="result-count"><%= drives.length %> <%= drives.length === 1 ? 'drive' : 'drives' %></span>
+  </div>
+  <% if (drives.length) { %>
+    <div class="drive-grid">
+      <% drives.forEach((drive) => { %>
+        <article class="drive-card">
+          <p class="eyebrow"><%= drive.district %></p>
+          <h3><a href="/drives/<%= encodeURIComponent(drive.slug) %>"><%= drive.title %></a></h3>
+          <p class="drive-location"><%= drive.location %></p>
+          <p class="card-description"><%= drive.description %></p>
+          <p class="date-range">
+            <time datetime="<%= drive.startDate.toISOString() %>"><%= drive.startDate.toLocaleDateString() %></time>
+            <% if (drive.endDate) { %>
+              – <time datetime="<%= drive.endDate.toISOString() %>"><%= drive.endDate.toLocaleDateString() %></time>
+            <% } %>
+          </p>
+          <a class="card-link" href="/drives/<%= encodeURIComponent(drive.slug) %>">View schedule <span aria-hidden="true">→</span></a>
+        </article>
+      <% }); %>
+    </div>
+  <% } else { %>
+    <div class="empty-state">
+      <h3>No matching drives</h3>
+      <p>Try a different search or clear the filters to see all public drives.</p>
+    </div>
+  <% } %>
+</section>
+<%- include('../partials/foot') %>

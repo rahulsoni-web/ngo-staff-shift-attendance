@@ -26,3 +26,8 @@ Backend + SSR public pages for a non-profit running rural education drives — p
 - `POST /api/attendance/:shiftId/clock-in` and `/clock-out` — staff record attendance for their assigned shifts
 - `GET /api/attendance` and `/api/attendance/:shiftId` — view attendance records
 - `GET /api/reports/monthly?month=YYYY-MM&format=json|csv` — export monthly attendance (JSON is the default)
+
+## Day 4 Public Pages
+- `GET /drives` — browse and filter public education drives
+- `GET /drives/:slug` — view a public drive and its scheduled activities
+- EJS-rendered pages include page descriptions, canonical URLs, and Open Graph metadata
