@@ -40,6 +40,13 @@ Backend + SSR public pages for a non-profit running rural education drives — p
 - [ ] Review `git status`; do not commit `.env`, `node_modules`, or `prisma/dev.db`.
 - [ ] Commit the intended source, tests, and documentation changes, then push to GitHub.
 
+## Day 2 API
+- `POST /api/auth/register` and `POST /api/auth/login` — create a staff account and receive a JWT.
+- `GET /api/auth/me` — return the authenticated user's profile.
+- `GET/POST /api/users`, `GET/PATCH/DELETE /api/users/:id` — user management; listing and reading are for admins/coordinators, while creating, updating, and deleting are admin-only.
+- `GET/POST /api/drives`, `GET/PATCH/DELETE /api/drives/:id` — authenticated drive management; create/update are for admins/coordinators, and delete is admin-only.
+- Protected routes require `Authorization: Bearer <token>`. Request bodies, query parameters, and IDs are validated with Zod; passwords are stored as bcrypt hashes.
+
 ## Day 3 API
 - `GET/POST /api/shifts`, `GET/PATCH/DELETE /api/shifts/:id` — managers schedule shifts; staff can view their own
 - `POST /api/attendance/:shiftId/clock-in` and `/clock-out` — staff record attendance for their assigned shifts
