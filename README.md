@@ -21,6 +21,25 @@ Backend + SSR public pages for a non-profit running rural education drives — p
 3. Run migrations: `npx prisma migrate dev`
 4. Inspect DB visually: `npm run prisma:studio`
 
+## Seed Demo Data
+1. Add `SEED_PASSWORD` to your local `.env` and set it to a strong password of at least 12 characters. `.env` is ignored by Git; do not commit it.
+2. Run `npm run db:seed`. The seed is safe to rerun and creates/updates three demo accounts, two public drives, example shifts, and one attendance record.
+3. Use the supplied password with `admin@ngo-demo.example`, `coordinator@ngo-demo.example`, or `staff@ngo-demo.example` to sign in.
+
+## Day 5 Verification
+- `npm run build` checks the application and seed script syntax.
+- `npm test` runs the automated API and public-page tests.
+- `npx prisma validate` validates the Prisma schema.
+
+## Final Submission Checklist
+- [ ] Configure `.env` locally and never commit it.
+- [ ] Install dependencies, run migrations, and generate Prisma Client if needed.
+- [ ] Run `npm run db:seed` with a locally supplied `SEED_PASSWORD`.
+- [ ] Run `npm run build`, `npm test`, and `npx prisma validate`.
+- [ ] Start the app with `npm start` and check `/health` and `/drives`.
+- [ ] Review `git status`; do not commit `.env`, `node_modules`, or `prisma/dev.db`.
+- [ ] Commit the intended source, tests, and documentation changes, then push to GitHub.
+
 ## Day 3 API
 - `GET/POST /api/shifts`, `GET/PATCH/DELETE /api/shifts/:id` — managers schedule shifts; staff can view their own
 - `POST /api/attendance/:shiftId/clock-in` and `/clock-out` — staff record attendance for their assigned shifts

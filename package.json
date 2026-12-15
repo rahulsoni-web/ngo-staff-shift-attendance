@@ -7,10 +7,11 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
-    "build": "node --check src/server.js && node --check src/app.js",
+    "build": "node --check src/server.js && node --check src/app.js && node --check prisma/seed.js",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
     "prisma:studio": "prisma studio",
+    "db:seed": "node prisma/seed.js",
     "test": "node --test tests/**/*.test.js"
   },
   "keywords": [
