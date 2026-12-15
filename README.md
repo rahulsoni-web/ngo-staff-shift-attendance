@@ -26,11 +26,6 @@ Backend + SSR public pages for a non-profit running rural education drives — p
 2. Run `npm run db:seed`. The seed is safe to rerun and creates/updates three demo accounts, two public drives, example shifts, and one attendance record.
 3. Use the supplied password with `admin@ngo-demo.example`, `coordinator@ngo-demo.example`, or `staff@ngo-demo.example` to sign in.
 
-## Day 5 Verification
-- `npm run build` checks the application and seed script syntax.
-- `npm test` runs the automated API and public-page tests.
-- `npx prisma validate` validates the Prisma schema.
-
 ## Final Submission Checklist
 - [ ] Configure `.env` locally and never commit it.
 - [ ] Install dependencies, run migrations, and generate Prisma Client if needed.
@@ -57,3 +52,8 @@ Backend + SSR public pages for a non-profit running rural education drives — p
 - `GET /drives` — browse and filter public education drives
 - `GET /drives/:slug` — view a public drive and its scheduled activities
 - EJS-rendered pages include page descriptions, canonical URLs, and Open Graph metadata
+
+## Day 5 Verification
+- `npm run build` checks the application and seed script syntax.
+- `npm test` runs the automated API and public-page tests.
+- `npx prisma validate` validates the Prisma schema.
